@@ -32,15 +32,6 @@ if($conn->connect_error){
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )");
 
-    // ตาราง products
-    $conn->query("CREATE TABLE IF NOT EXISTS products (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        description TEXT,
-        price DECIMAL(10,2) NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )");
-
     // ผู้ใช้เริ่มต้น
     $pass=password_hash("123456",PASSWORD_DEFAULT);
     $conn->query("INSERT INTO users (username,password,role) VALUES
